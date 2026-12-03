@@ -1,6 +1,6 @@
 # Plataforma OVA
 
-**Sitio publicado:** [https://lmjurado.github.io/test-angular-atomic-css/](https://lmjurado.github.io/test-angular-atomic-css/)
+**Sitio publicado:** [https://gabomac911.github.io/plataforma-web-y-devops/](https://gabomac911.github.io/plataforma-web-y-devops/)
 
 Plataforma académica construida con Angular 22. Conserva la experiencia visual y los recursos existentes, y organiza el acceso a datos mediante repositorios para permitir cambiar LocalStorage por un servicio remoto en una fase posterior.
 
@@ -33,7 +33,6 @@ La autenticación está aislada en `AuthRepository` y `UserRepository`. Las cuen
 
 | Usuario | Rol | Correo |
 | --- | --- | --- |
-| `Merculeaft` | ADMIN | `merculeaft@demo.local` |
 | `Gabomac211` | ADMIN | `gabomac211@demo.local` |
 | `123456` | STUDENT | `prueba@academia.local` |
 

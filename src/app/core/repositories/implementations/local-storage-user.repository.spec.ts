@@ -14,21 +14,30 @@ describe('LocalStorageUserRepository', () => {
     repository = TestBed.inject(LocalStorageUserRepository);
   });
 
-  it('seeds the requested admins and a student without storing plaintext passwords', async () => {
+  it('seeds the remaining admin and a student without storing plaintext passwords', async () => {
     const users = await repository.getAll();
     const stored = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '[]');
-    expect(users.map(user => user.username)).toContain('Merculeaft');
     expect(users.map(user => user.username)).toContain('Gabomac211');
+    expect(users.map(user => user.username)).not.toContain('Merculeaft');
     expect(users.some(user => user.role === 'STUDENT')).toBeTrue();
     expect(stored.every((user: Record<string, unknown>) => typeof user.passwordHash === 'string' && !('password' in user))).toBeTrue();
   });
 
-  it('seeds active administrator accounts and rejects unverified passwords', async () => {
+  it('seeds the active administrator and rejects unverified passwords', async () => {
     const users = await repository.getAll();
-    expect(users.find(user => user.username === 'Merculeaft')?.role).toBe('ADMIN');
     expect(users.find(user => user.username === 'Gabomac211')?.role).toBe('ADMIN');
     expect((await repository.verifyCredentials('123456', '123456'))?.role).toBe('STUDENT');
     expect(await repository.verifyCredentials('Gabomac211', 'wrong-password')).toBeNull();
+  });
+
+  it('removes the retired demo administrator from existing local storage', async () => {
+    localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify([{
+      id: 'admin-luis-jurado',
+      username: 'Merculeaft',
+      email: 'merculeaft@demo.local'
+    }]));
+
+    expect((await repository.getAll()).map(user => user.username)).not.toContain('Merculeaft');
   });
 
   it('keeps usernames unique and supports status changes', async () => {

@@ -38,7 +38,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build for the repository Pages URL
-        run: pnpm exec ng build --configuration production --base-href /test-angular-atomic-css/
+        run: pnpm exec ng build --configuration production --base-href /plataforma-web-y-devops/
 
       - name: Add SPA route fallback
         run: cp dist/PlataformaOva/browser/index.html dist/PlataformaOva/browser/404.html

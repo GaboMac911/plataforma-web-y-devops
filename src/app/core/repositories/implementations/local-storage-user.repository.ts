@@ -17,12 +17,6 @@ const SEEDED_USERS: StoredUser[] = [
     passwordSalt: 'Bx3obkGz2fiSE74PUMWK+Q==', passwordHash: '4zH+6p+6NBTni8PilPcl4QhFV7OlHlNiTyuTpLNsiZY=', passwordIterations: PASSWORD_ITERATIONS
   },
   {
-    id: 'admin-luis-jurado', name: 'Luis Jurado', nombre: 'Luis', apellido: 'Jurado',
-    username: 'Merculeaft', email: 'merculeaft@demo.local', institucion: '',
-    role: 'ADMIN', status: 'ACTIVE', createdAt: '2026-11-26T00:00:00.000Z', updatedAt: '2026-11-26T00:00:00.000Z',
-    passwordSalt: 'yw8HkO2QOF6eBdsiFBNKsw==', passwordHash: '3eEkHTBDWsHzsxehxpoPXAvrioHgoBBQMnua9v3/JyM=', passwordIterations: PASSWORD_ITERATIONS
-  },
-  {
     id: 'admin-gabriel-guerrero', name: 'Gabriel Guerrero', nombre: 'Gabriel', apellido: 'Guerrero',
     username: 'Gabomac211', email: 'gabomac211@demo.local', institucion: '',
     role: 'ADMIN', status: 'ACTIVE', createdAt: '2026-11-26T00:00:00.000Z', updatedAt: '2026-11-26T00:00:00.000Z',
@@ -146,7 +140,11 @@ export class LocalStorageUserRepository extends UserRepository {
     if (!this.isBrowser) return;
     const storage = this.storage();
     if (!storage) return;
-    const users = this.readUsers();
+    const users = this.readUsers().filter(user =>
+      user.id !== 'admin-luis-jurado' &&
+      user.username.toLocaleLowerCase() !== 'merculeaft' &&
+      user.email.toLocaleLowerCase() !== 'merculeaft@demo.local'
+    );
     const legacyRaw = storage.getItem(LEGACY_USERS_STORAGE_KEY);
     if (!users.length && legacyRaw) {
       const legacyUsers = this.parse<Partial<StoredUser>[]>(legacyRaw, []);
